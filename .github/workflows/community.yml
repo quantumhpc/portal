@@ -17,6 +17,6 @@ jobs:
     steps:
       - uses: actions/first-interaction@v3
         with:
-          repo-token: ${{ secrets.GITHUB_TOKEN }}
-          issue-message: "Thanks for opening your first issue! A maintainer will take a look soon."
-          pr-message: "Thanks for your first pull request! Please check that every commit is signed off (DCO, see CONTRIBUTING.md). A maintainer will review it shortly."
+          repo_token: ${{ secrets.GITHUB_TOKEN }}
+          issue_message: "Thanks for opening your first issue! A maintainer will take a look soon."
+          pr_message: "Thanks for your first pull request! Please check that every commit is signed off (DCO, see CONTRIBUTING.md). A maintainer will review it shortly."
