@@ -9,7 +9,7 @@
  */
 
 import { NextRequest, NextResponse } from 'next/server';
-import { getAuthUser } from '@/lib/auth/middleware';
+import { getApiUser } from '@/lib/auth/middleware';
 import { getJobInfo } from '@/lib/db/jobs';
 import { tailStream } from '@/lib/files/tail';
 import { isTerminal } from '@/lib/hpc/status';
@@ -17,10 +17,8 @@ import { isTerminal } from '@/lib/hpc/status';
 export const dynamic = 'force-dynamic';
 
 export async function GET(req: NextRequest, { params }: { params: Promise<{ jobId: string }> }) {
-  const user = await getAuthUser();
-  if (!user) {
-    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
-  }
+  const user = await getApiUser(req);
+  if (user instanceof NextResponse) return user;
 
   const { jobId } = await params;
   const userId = user._id.toString();

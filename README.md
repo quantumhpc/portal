@@ -126,6 +126,7 @@ npm run dev           # http://localhost:3000, log in with your OS username
 | [docs/CONFIGURATION.md](docs/CONFIGURATION.md) | Every `config.json` setting and environment variable |
 | [docs/ADD-AN-APP.md](docs/ADD-AN-APP.md) | Add an application in five minutes, from the browser |
 | [docs/PARSERS.md](docs/PARSERS.md) | Progress-chart parsers: pattern recipes and JavaScript files |
+| [docs/API.md](docs/API.md) | API tokens: use the portal from scripts |
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | How the code is organised |
 | [gallery/](gallery/) | Ready-made applications to import, and how to add yours |
 | [dev/README.md](dev/README.md) | Mock schedulers, scenarios and dev modes |

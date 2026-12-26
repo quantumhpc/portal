@@ -5,7 +5,7 @@
  */
 
 import { NextRequest, NextResponse } from 'next/server';
-import { getAuthUser } from '@/lib/auth/middleware';
+import { getApiUser } from '@/lib/auth/middleware';
 import { getHpcUserConfig } from '@/lib/auth/hpc-config';
 import { getConfig } from '@/lib/config';
 import * as managers from '@/lib/hpc/managers';
@@ -13,10 +13,8 @@ import type { ManagerType } from '@/lib/hpc/managers';
 
 export async function GET(req: NextRequest) {
   try {
-    const user = await getAuthUser();
-    if (!user) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
-    }
+    const user = await getApiUser(req);
+    if (user instanceof NextResponse) return user;
 
     const hpcConfig = getHpcUserConfig(user);
     const manager = getConfig().mainConfig.manager as ManagerType;
@@ -79,10 +77,8 @@ export async function GET(req: NextRequest) {
 
 export async function POST(req: NextRequest) {
   try {
-    const user = await getAuthUser();
-    if (!user) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
-    }
+    const user = await getApiUser(req);
+    if (user instanceof NextResponse) return user;
 
     const hpcConfig = getHpcUserConfig(user);
     const manager = getConfig().mainConfig.manager as ManagerType;

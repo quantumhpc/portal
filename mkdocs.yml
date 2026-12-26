@@ -21,6 +21,7 @@ nav:
   - Parsers: PARSERS.md
   - Configuration: CONFIGURATION.md
   - Remote desktop: remote-desktop.md
+  - API tokens: API.md
   - Architecture: ARCHITECTURE.md
 markdown_extensions:
   - admonition

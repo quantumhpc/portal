@@ -1,9 +1,11 @@
 import { getServerSession } from "next-auth";
 import { authOptions } from "./auth-options";
-import { NextResponse } from "next/server";
+import { NextResponse, type NextRequest } from "next/server";
 import { getDb } from "@/lib/db/connection";
 import type { AuthenticatedUser, UserDocument } from "@/lib/db/models/user";
 import { requestStore } from "@/lib/log";
+import { authenticateToken } from "./api-token";
+import { bearerToken, requiredScope } from "./token-scopes";
 
 export async function getAuthSession() {
   return getServerSession(authOptions);
@@ -63,6 +65,37 @@ export async function getAuthUser(): Promise<AuthenticatedUser | null> {
       shell: u.shell ?? "/bin/sh",
     },
   };
+}
+
+/**
+ * The user behind an API request: an API token when one is sent, else the
+ * browser session. Returns the response to send when the request is refused.
+ *
+ * Only routes listed in token-scopes.ts call this. Every other route uses
+ * getAuthUser() or requireAdmin(), which never look at tokens.
+ */
+export async function getApiUser(req: NextRequest): Promise<AuthenticatedUser | NextResponse> {
+  const token = bearerToken(req.headers.get("authorization"));
+  if (!token) {
+    return (await getAuthUser()) ?? NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
+
+  // A bad token is refused even when the request also has a valid session.
+  const user = await authenticateToken(token);
+  if (!user) {
+    return NextResponse.json(
+      { error: "Invalid or expired API token" },
+      { status: 401, headers: { "WWW-Authenticate": "Bearer" } }
+    );
+  }
+  const scope = requiredScope(req.method, req.nextUrl.pathname, req.nextUrl.searchParams.get("action"));
+  if (!scope) {
+    return NextResponse.json({ error: "API tokens can't be used for this action" }, { status: 403 });
+  }
+  if (!user.token.scopes.includes(scope)) {
+    return NextResponse.json({ error: `This token doesn't have the ${scope} scope` }, { status: 403 });
+  }
+  return user;
 }
 
 /**

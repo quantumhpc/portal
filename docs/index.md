@@ -124,6 +124,7 @@ See [Parsers](PARSERS.md), and the [recipe walkthrough](ADD-AN-APP.md#5-progress
 - **[Parsers](PARSERS.md)**: progress charts from pattern recipes or JavaScript.
 - **[Configuration](CONFIGURATION.md)**: every `config.json` setting and environment variable.
 - **[Remote desktop](remote-desktop.md)**: interactive sessions on compute nodes.
+- **[API tokens](API.md)**: use the portal from scripts.
 - **[Architecture](ARCHITECTURE.md)**: how the code is organised.
 
 Source code, issues and discussions are on
