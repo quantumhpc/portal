@@ -9,6 +9,7 @@ uses [Semantic Versioning](https://semver.org/).
 First open-source release.
 
 ### Added
+- API tokens: create, list and revoke your own tokens on the profile page and use the job API from scripts with `Authorization: Bearer <token>`. Each token has an expiry and its own permissions: `jobs:read`, `jobs:submit` and `jobs:manage`. See `docs/API.md`.
 - Demo image: `docker run --rm -p 3000:3000 ghcr.io/quantumhpc/portal:demo` starts the portal with a mock Slurm that runs the jobs, and one user (`demo`, any password). Built from `deploy/demo/Dockerfile` and published from `main`.
 - Logo (`public/logos/`) in the sidebar, login page and favicon, and a colour theme built from it: soft grey in light mode, deep blue-grey in dark mode, status and chart colours from the theme.
 - Admin → Health: checks sign-in, the scheduler, storage, the database and the site configuration, with a fix for each problem, and a support bundle download with secrets removed.

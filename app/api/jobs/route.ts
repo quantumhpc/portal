@@ -5,15 +5,13 @@
  */
 
 import { NextRequest, NextResponse } from 'next/server';
-import { getAuthUser } from '@/lib/auth/middleware';
+import { getApiUser } from '@/lib/auth/middleware';
 import * as jobMethods from '@/lib/db/jobs';
 
 export async function GET(req: NextRequest) {
   try {
-    const user = await getAuthUser();
-    if (!user) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
-    }
+    const user = await getApiUser(req);
+    if (user instanceof NextResponse) return user;
 
     const userId = user._id.toString();
     const { searchParams } = req.nextUrl;

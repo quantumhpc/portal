@@ -16,6 +16,7 @@ This file says where a change belongs, what must not break, and how to check it.
 | Applications and job forms | `lib/apps.ts`, `lib/apps-admin.ts`; shipped templates in `apps/`, site templates in `$QHPC_CONFIG_DIR/apps/` |
 | Progress parsers | `lib/parsers/` (built-ins in `index.ts`, regex recipes in `recipe.ts`, site files in `site.ts`); `docs/PARSERS.md` |
 | Config keys | `lib/config.ts`, `config/config.example.json`, `docs/CONFIGURATION.md` |
+| API tokens | `lib/auth/token-scopes.ts` (which action needs which scope), `lib/auth/api-token.ts`, `lib/db/api-tokens.ts`; `docs/API.md` |
 | File manager | `lib/files/`, `app/api/data/` |
 | Pages, components, data hooks | `app/(authenticated)/`, `components/<area>/`, `hooks/use-*.ts` |
 | Install and production | `deploy/`, `docs/INSTALL.md` |
@@ -26,6 +27,9 @@ This file says where a change belongs, what must not break, and how to check it.
 - File and scheduler actions for a user go through `lib/files/as-user.ts` or
   `lib/hpc/exec.ts` with that user's uid/gid. Never act as the portal process:
   it would bypass OS permissions.
+- A route takes API tokens only through `getApiUser()` and an entry in
+  `lib/auth/token-scopes.ts`. Some GET routes change jobs, so never derive a
+  scope from the HTTP method.
 - DB code uses only the MongoDB subset that `lib/db/sqlite-driver.ts`
   implements, so MongoDB and SQLite both keep working.
 - Schedulers reuse job ids. Update a job record by `_id`, and treat records in

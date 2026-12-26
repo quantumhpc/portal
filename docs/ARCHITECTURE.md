@@ -16,13 +16,15 @@ app/
     data/{tree,resource,tus,download,operations}   file manager (tus = resumable uploads)
     jobs/, alerts/, info/, profile/, license/ (license-server usage)
     saved-runs/              named job-form set-ups of the logged-in user
+    tokens/                  API tokens of the logged-in user
     admin/{users,apps,parsers,config,health}    admin-only; apps and parsers write the site folder
     dev/mock                 switches mock scenarios (development only)
 components/                  React components (shadcn/ui primitives in ui/)
 hooks/                       TanStack Query hooks for the API
 lib/
   config.ts                  loads $QHPC_CONFIG_DIR/config.json + env overrides
-  auth/                      NextAuth options, PAM, per-user HPC config
+  auth/                      NextAuth options, PAM, per-user HPC config, API tokens
+                             (token-scopes.ts lists what a token may do)
   hpc/
     exec.ts                  runs a command locally or over SSH as the user
                              (uid/gid switch, sanitised environment)
@@ -40,7 +42,7 @@ config/                      config.example.json, config.dev.json, managers/*.js
 deploy/                      installer, systemd, PAM and nginx templates
 dev/                         mock schedulers, scenarios, dev seed script
 instrumentation*.ts          production startup checks
-middleware.ts                redirects unauthenticated requests to /login
+middleware.ts                redirects unauthenticated requests to /login, except API-token requests
 ```
 
 ## Request flow: listing jobs

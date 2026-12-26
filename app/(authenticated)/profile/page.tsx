@@ -12,6 +12,7 @@ import { Loader2, Save, User, Shield, Info } from "lucide-react";
 import { toast } from "sonner";
 import { fetchJson } from "@/lib/fetch-json";
 import { PageHeader } from "@/components/ui/page-header";
+import { ApiTokens } from "@/components/profile/api-tokens";
 import { UserRound } from "lucide-react";
 
 
@@ -158,6 +159,8 @@ export default function ProfilePage() {
               </Button>
             </CardContent>
           </Card>
+
+          <ApiTokens />
         </div>
       </div>
     </div>
